@@ -90,9 +90,11 @@ Table 1 of the paper (default arguments of `code/gan.py` and `code/cgan.py`):
 
 ## Results (as reported in the paper)
 
-| Basic GAN — paper Fig. 4(c), epoch = 50<br>`results/gan/generated_63200.png` | CGAN — paper Fig. 6(f), epoch = 200<br>`results/cgan/generated_187200.png` |
+| Basic GAN — epoch = 200 (iteration 187200)<br>`results/gan/generated_187200.png` | CGAN — epoch = 200 (iteration 187200, paper Fig. 6(f))<br>`results/cgan/generated_187200.png` |
 |:---:|:---:|
-| ![Basic GAN](results/gan/generated_63200.png) | ![CGAN](results/cgan/generated_187200.png) |
+| ![Basic GAN](results/gan/generated_187200.png) | ![CGAN](results/cgan/generated_187200.png) |
+
+Both images are taken from **the same final training round (epoch = 200, iteration 187200)**, one from the basic GAN run and one from the CGAN run, so the two models are compared at the same training progress. The CGAN panel is identical to paper Fig. 6(f); the basic GAN panel is the archived epoch-200 snapshot of the GAN run.
 
 ### 3.1 Visualisation results
 
@@ -139,6 +141,7 @@ python code/gan.py --out_dir /tmp/gan_test
   - Paper Fig. 6(a)–(f) (CGAN training process) match `results/cgan/generated_400.png`, `generated_5200.png`, `generated_50000.png`, `generated_100000.png`, `generated_150000.png`, and `generated_187200.png`.
   - Paper Fig. 7(a) (real test images in the CGAN comparison) matches `results/cgan/real_180000.png`.
 - Each saved snapshot corresponds to one iteration (batch) index; because an epoch contains 938 iterations, the iteration indices do not fall on exact epoch boundaries. The “epoch = 0, 25, 50, 100, 150, 200” labels in the paper are approximate stage labels for the selected snapshots.
+- The side-by-side comparison above uses **epoch = 200 (iteration 187200)** for **both** models: the CGAN panel is the verified paper Fig. 6(f), and the basic GAN panel is the archived epoch-200 snapshot `results/gan/generated_187200.png` (the paper's Fig. 4 also presents the basic GAN at epoch = 200; its other panels in Fig. 4 were sampled at earlier stages, e.g. Fig. 4(c) = epoch 50 = `results/gan/generated_63200.png`).
 - The scripts do not set a random seed, so a fresh run follows the same training procedure but is not bitwise reproducible.
 
 ## Citation
@@ -256,9 +259,11 @@ GAN 由生成器与判别器组成，通过极小极大博弈进行训练：
 
 ## 实验结果（对应论文内容）
 
-| 基础 GAN — 论文 Fig. 4(c)，epoch = 50<br>`results/gan/generated_63200.png` | CGAN — 论文 Fig. 6(f)，epoch = 200<br>`results/cgan/generated_187200.png` |
+| 基础 GAN — epoch = 200（第 187200 次迭代）<br>`results/gan/generated_187200.png` | CGAN — epoch = 200（第 187200 次迭代，论文 Fig. 6(f)）<br>`results/cgan/generated_187200.png` |
 |:---:|:---:|
-| ![基础 GAN](results/gan/generated_63200.png) | ![CGAN](results/cgan/generated_187200.png) |
+| ![基础 GAN](results/gan/generated_187200.png) | ![CGAN](results/cgan/generated_187200.png) |
+
+两张图均取自**同一个最终训练轮次（epoch = 200，第 187200 次迭代）**，分别来自基础 GAN 与 CGAN 的训练结果，便于在同一训练进度下对两个模型进行对比。其中 CGAN 一侧即论文 Fig. 6(f)，基础 GAN 一侧为 GAN 训练在 epoch = 200 时的存档快照。
 
 ### 3.1 可视化结果分析
 
@@ -305,6 +310,7 @@ python code/gan.py --out_dir /tmp/gan_test
   - 论文 Fig. 6(a)–(f)（CGAN 训练过程）对应 `results/cgan/generated_400.png`、`generated_5200.png`、`generated_50000.png`、`generated_100000.png`、`generated_150000.png`、`generated_187200.png`。
   - 论文 Fig. 7(a)（CGAN 对比中的真实测试图）对应 `results/cgan/real_180000.png`。
 - 每张快照对应一个迭代（batch）编号；由于每个 epoch 包含 938 次迭代，迭代编号并不落在整 epoch 边界上。论文中“epoch = 0, 25, 50, 100, 150, 200”的标注是对所选快照的近似阶段标注。
+- 上面的对比图统一使用 **epoch = 200（第 187200 次迭代）**：CGAN 一侧即已核对一致的论文 Fig. 6(f)，基础 GAN 一侧为 GAN 训练在 epoch = 200 的存档快照 `results/gan/generated_187200.png`（论文 Fig. 4 同样以 epoch = 200 展示基础 GAN 的最终效果，其其余面板采自更早阶段，如 Fig. 4(c) = epoch 50 = `results/gan/generated_63200.png`）。
 - 脚本未固定随机种子，因此重新运行遵循相同的训练流程，但无法保证逐位复现。
 
 ## 引用
