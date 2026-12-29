@@ -1,0 +1,8 @@
+# Core deep-learning stack (tested with PyTorch 2.x and torchvision 0.15+)
+torch>=2.0
+torchvision>=0.15
+
+# Data handling and plotting
+numpy>=1.23
+matplotlib>=3.5
+pillow>=9.0

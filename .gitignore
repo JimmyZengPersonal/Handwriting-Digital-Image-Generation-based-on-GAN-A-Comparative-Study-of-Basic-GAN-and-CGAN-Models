@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# IDE / editor settings
+.idea/
+.vscode/
+
+# MNIST: commit the canonical .gz archives, ignore files decompressed at runtime
+data/mnist/MNIST/raw/*
+!data/mnist/MNIST/raw/*.gz
+data/mnist/MNIST/processed/
+
+# OS files
+.DS_Store
+Thumbs.db
